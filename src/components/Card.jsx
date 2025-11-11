@@ -1,11 +1,20 @@
 import styles from "./Card.module.css";
 
-const Card = ({ name, title, age, isFavourite, toggleFavourite, id }) => {
-  console.log("isFavourite", isFavourite);
+const Card = ({
+  name,
+  title,
+  age,
+  isFavourite,
+  toggleFavourite,
+  id,
+  handleDelete,
+}) => {
+  console.log("Card props - ID:", id, "Name:", name);
 
   return (
     <div className={styles.card}>
       <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button>
+      <button onClick={() => handleDelete(id)}>Delete</button>
       <div className={styles.name}>{name}</div>
       <div className={styles.title}>Title: {title}</div>
       <div className={styles.age}>Age: {age}</div>
