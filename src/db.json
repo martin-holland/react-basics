@@ -8,11 +8,10 @@
       "isFavourite": true
     },
     {
-      "id": "2",
       "name": "Kati",
-      "title": "Developer",
+      "title": "CEO",
       "age": 25,
-      "isFavourite": false
+      "id": "2"
     }
   ],
   "somethingElse": [

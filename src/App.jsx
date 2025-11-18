@@ -5,6 +5,8 @@ import "./App.css";
 import About from "./components/About";
 import ErrorPage from "./components/ErrorPage";
 import Home from "./components/Home";
+import SingleEmployee from "./components/SingleEmployee";
+import Todos from "./components/Todos";
 import Layout from "./Layout";
 
 // function App() {
@@ -28,8 +30,16 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
+        path: "employees/:id",
+        element: <SingleEmployee />,
+      },
+      {
         path: "about",
         element: <About />,
+      },
+      {
+        path: "todos",
+        element: <Todos />,
       },
       {
         path: "*",
