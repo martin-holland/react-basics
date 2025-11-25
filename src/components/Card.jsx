@@ -1,8 +1,9 @@
+import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
 import styles from "./Card.module.css";
 
 const Card = ({
-  name,
+  name = "Example Name",
   title,
   age,
   isFavourite,
@@ -27,6 +28,16 @@ const Card = ({
       </button>
     </div>
   );
+};
+
+Card.propTypes = {
+  name: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  age: PropTypes.number.isRequired,
+  isFavourite: PropTypes.bool,
+  id: PropTypes.string.isRequired,
+  handleDelete: PropTypes.func.isRequired,
+  toggleFavourite: PropTypes.func.isRequired,
 };
 
 export default Card;

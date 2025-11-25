@@ -1,3 +1,5 @@
+import DeleteIcon from "@mui/icons-material/Delete";
+import Button from "@mui/material/Button";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import "../../src/App.css";
@@ -21,7 +23,7 @@ function Home() {
     // Common error when handling loading state:
     // setLoading(true); // This is an error
     axios
-      .get("http://localhost:3001/employees")
+      .get("https://react-basics-ha93.onrender.com/employees")
       .then((response) => {
         setEmployees(response.data);
       })
@@ -34,14 +36,16 @@ function Home() {
   }, []);
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:3001/employees/${id}`).then(() => {
-      setEmployees(employees.filter((employee) => employee.id !== id));
-    });
+    axios
+      .delete(`https://react-basics-ha93.onrender.com/employees/${id}`)
+      .then(() => {
+        setEmployees(employees.filter((employee) => employee.id !== id));
+      });
   };
 
   const handleClick = () => {
     axios
-      .post("http://localhost:3001/employees", {
+      .post("https://react-basics-ha93.onrender.com/employees", {
         id: String(employees.length + 1),
         name: formData.name,
         title: formData.title,
@@ -72,6 +76,14 @@ function Home() {
 
   return (
     <div className="app">
+      {/* Primary colour limeGreen usage */}
+      <Button
+        variant="contained"
+        sx={{ padding: "200px" }}
+        startIcon={<DeleteIcon />}
+      >
+        Click me I'm from MUI!
+      </Button>
       <main className="main-content">
         {employees.map((employee) => {
           console.log(employee);

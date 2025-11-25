@@ -1,18 +1,25 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import useAxios from "../hooks/useAxios";
 
 const SingleEmployee = () => {
   const { id } = useParams();
   const [employee, setEmployee] = useState(null);
   console.log("Employee: ", employee);
-  const [loading, setLoading] = useState(true);
+  const [isloading, setIsLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     name: employee?.name || "",
     title: employee?.title || "",
     age: employee?.age || "",
   });
+
+  const url = `https://react-basics-ha93.onrender.com/employees/${id}`;
+
+  const { data, loading, error } = useAxios(url);
+
+  console.log("Error: ", error);
 
   const handleChange = (e) => {
     setFormData((prevState) => {
@@ -26,7 +33,7 @@ const SingleEmployee = () => {
 
   const handleSave = () => {
     axios
-      .put(`http://localhost:3001/employees/${id}`, formData)
+      .put(`https://react-basics-ha93.onrender.com/employees/${id}`, formData)
       .then((response) => {
         setEmployee(response.data);
         setIsEditing(false);
@@ -35,27 +42,25 @@ const SingleEmployee = () => {
         console.log("Error: ", error.message);
       })
       .finally(() => {
-        setLoading(false);
+        setIsLoading(false);
       });
   };
 
-  useEffect(() => {
-    axios
-      .get(`http://localhost:3001/employees/${id}`)
-      .then((response) => {
-        setEmployee(response.data);
-        setFormData({
-          name: response.data.name,
-          title: response.data.title,
-          age: response.data.age,
-        });
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [id]);
+  console.log("Data: ", data);
+  console.log("Loading: ", loading);
 
-  if (loading) {
+  useEffect(() => {
+    if (data) {
+      setEmployee(data);
+      setFormData({
+        name: data.name,
+        title: data.title,
+        age: data.age,
+      });
+    }
+  }, [id, data, loading]);
+
+  if (loading || isloading) {
     return <div>Loading...</div>;
   }
 

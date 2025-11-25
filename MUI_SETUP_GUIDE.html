@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUI Integration Guide - Complete Setup Walkthrough</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #90caf9;
+            --primary-dark: #64b5f6;
+            --primary-light: #e3f2fd;
+            --secondary-color: #f48fb1;
+            --secondary-dark: #f06292;
+            --background: #0f172a;
+            --background-alt: #0b1220;
+            --surface: #1e293b;
+            --surface-alt: #162337;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5f5;
+            --border-color: #2a3a57;
+            --success: #81c995;
+            --warning: #ffb347;
+            --error: #ff6b6b;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+            --shadow-hover: 0 14px 40px rgba(15, 23, 42, 0.75);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: radial-gradient(circle at top, #1f2a44, #0b1220 55%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+            color: white;
+            padding: 3.5rem 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(144,202,249,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(144,202,249,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: rgba(144, 202, 249, 0.2);
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            background: radial-gradient(circle at top left, rgba(148,163,184,0.08), rgba(15,23,42,0)) var(--surface);
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        section h2 {
+            color: var(--primary-light);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid rgba(144, 202, 249, 0.4);
+        }
+
+        section h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        section h4 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .intro-section h2 {
+            color: white;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .intro-section h3 {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .intro-section h4 {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(160deg, rgba(148,163,184,0.08), rgba(15,23,42,0)) var(--surface-alt);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(144,202,249,0.5);
+        }
+
+        .card h4 {
+            color: var(--primary-light);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            margin: 0.75rem 0;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .card .description {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .card .badge-container {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card .use-case {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 0.9rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card .use-case strong {
+            color: var(--primary-light);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: linear-gradient(135deg, #0d1117 0%, #1f2937 100%);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(148,163,184,0.2);
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .code-inline {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--primary-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .badge-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .alert-info {
+            border-color: rgba(144, 202, 249, 0.9);
+            color: var(--primary-light);
+        }
+
+        .alert-success {
+            border-color: rgba(129, 201, 149, 0.9);
+            color: var(--success);
+        }
+
+        .alert-warning {
+            border-color: rgba(255, 179, 71, 0.9);
+            color: var(--warning);
+        }
+
+        /* Steps */
+        .step {
+            background: rgba(15, 23, 42, 0.7);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 2rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        /* Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-item {
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .comparison-item.before {
+            background: rgba(244, 114, 182, 0.08);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .comparison-item.after {
+            background: rgba(129, 201, 149, 0.08);
+            border: 1px solid rgba(129, 201, 149, 0.3);
+        }
+
+        .comparison-item h5 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            padding-left: 2.5rem;
+            position: relative;
+            margin: 0.5rem 0;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0.75rem;
+            font-size: 1.2rem;
+            color: var(--primary-light);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1c;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(148,163,184,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, rgba(144,202,249,0.3), rgba(244,143,177,0.3));
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎨 MUI Integration Guide</h1>
+            <p>Complete walkthrough for integrating Material-UI into your React application</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#setup">Basic Setup</a></li>
+                <li><a href="#refactoring">Refactoring</a></li>
+                <li><a href="#tailwind">Tailwind CSS</a></li>
+                <li><a href="#styled">Styled Components</a></li>
+                <li><a href="#theme">Theme & Context</a></li>
+                <li><a href="#improvements">Improvements</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="introduction" class="intro-section">
+            <h2>Why Component Libraries Matter</h2>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95;">
+                Component libraries are pre-built collections of reusable UI components that help developers build 
+                consistent, accessible, and maintainable user interfaces faster. They provide a solid foundation 
+                for modern web applications.
+            </p>
+
+            <h3>Benefits of Using Component Libraries</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>⚡ Faster Development</h4>
+                    <p>Pre-built components save hours of development time, allowing you to focus on business logic.</p>
+                </div>
+                <div class="card">
+                    <h4>🎨 Consistent Design</h4>
+                    <p>Ensures visual consistency across your entire application with a unified design system.</p>
+                </div>
+                <div class="card">
+                    <h4>♿ Accessibility</h4>
+                    <p>Built-in ARIA attributes and keyboard navigation support for better user experience.</p>
+                </div>
+                <div class="card">
+                    <h4>📱 Responsive Design</h4>
+                    <p>Components are designed to work seamlessly across all device sizes out of the box.</p>
+                </div>
+                <div class="card">
+                    <h4>🔧 Maintainability</h4>
+                    <p>Centralized styling and theming make updates and maintenance much easier.</p>
+                </div>
+                <div class="card">
+                    <h4>📚 Documentation</h4>
+                    <p>Comprehensive documentation and examples help teams learn and implement quickly.</p>
+                </div>
+            </div>
+
+            <h3>Popular Component Libraries</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-secondary);">
+                Below is a comprehensive overview of the most popular React component libraries, their unique features, 
+                benefits, and ideal use cases to help you understand the ecosystem and why MUI stands out.
+            </p>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🎨 Material-UI (MUI)</h4>
+                    <p class="description">
+                        The most popular React component library, implementing Google's Material Design principles with 
+                        a comprehensive set of production-ready components.
+                    </p>
+                    <ul>
+                        <li><strong>Market Leader:</strong> Over 1M+ weekly downloads, most widely adopted React UI library</li>
+                        <li><strong>Comprehensive:</strong> 50+ production-ready components covering all UI needs</li>
+                        <li><strong>Material Design:</strong> Based on Google's proven design system</li>
+                        <li><strong>Powerful Theming:</strong> Advanced theming system with light/dark mode support</li>
+                        <li><strong>Highly Customizable:</strong> Works with styled-components, Tailwind, CSS-in-JS</li>
+                        <li><strong>TypeScript:</strong> Full TypeScript support with excellent type definitions</li>
+                        <li><strong>Accessibility:</strong> WCAG 2.1 compliant, ARIA attributes built-in</li>
+                        <li><strong>Performance:</strong> Optimized bundle size, tree-shaking support</li>
+                        <li><strong>Documentation:</strong> Extensive docs with live examples and API references</li>
+                        <li><strong>Active Community:</strong> Regular updates, active GitHub community, Stack Overflow support</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Enterprise applications, dashboards, admin panels, e-commerce platforms, 
+                        and any project requiring a comprehensive, well-documented component library with strong community support.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Most Popular</span>
+                        <span class="badge badge-success">Production Ready</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4>🏢 Ant Design</h4>
+                    <p class="description">
+                        An enterprise-class UI design language and React UI library with a focus on data-heavy applications 
+                        and business interfaces.
+                    </p>
+                    <ul>
+                        <li><strong>Enterprise Focus:</strong> Designed specifically for enterprise applications and dashboards</li>
+                        <li><strong>Rich Components:</strong> Extensive data display components (tables, forms, charts)</li>
+                        <li><strong>TypeScript First:</strong> Built with TypeScript, excellent type safety</li>
+                        <li><strong>Internationalization:</strong> Built-in i18n support for multiple languages</li>
+                        <li><strong>Form Management:</strong> Powerful form components with validation</li>
+                        <li><strong>Data Visualization:</strong> Strong support for tables, charts, and data grids</li>
+                        <li><strong>Asian Market:</strong> Very popular in China and Asia-Pacific region</li>
+                        <li><strong>Design System:</strong> Comprehensive design language and guidelines</li>
+                        <li><strong>Backend Integration:</strong> Excellent for admin panels and data management systems</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Enterprise dashboards, admin panels, data-heavy applications, 
+                        business intelligence tools, and applications requiring complex form handling and data visualization.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Enterprise</span>
+                        <span class="badge badge-success">Data-Rich</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4>⚡ Chakra UI</h4>
+                    <p class="description">
+                        A simple, modular, and accessible component library that gives you the building blocks to build 
+                        React applications with a focus on developer experience.
+                    </p>
+                    <ul>
+                        <li><strong>Developer Experience:</strong> Excellent DX with intuitive API and clear documentation</li>
+                        <li><strong>Modular Design:</strong> Import only what you need, tree-shakeable components</li>
+                        <li><strong>Accessibility First:</strong> All components accessible by default, ARIA compliant</li>
+                        <li><strong>Flexible Styling:</strong> Style props system, works with any styling solution</li>
+                        <li><strong>Dark Mode:</strong> Built-in dark mode support with easy theming</li>
+                        <li><strong>Composition:</strong> Highly composable components, easy to customize</li>
+                        <li><strong>Performance:</strong> Lightweight and optimized for performance</li>
+                        <li><strong>Modern Stack:</strong> Built with modern React patterns and hooks</li>
+                        <li><strong>Community:</strong> Growing community, active development</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Startups, modern web applications, projects requiring quick development, 
+                        applications needing high customization, and teams prioritizing developer experience.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Developer Friendly</span>
+                        <span class="badge badge-success">Accessible</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4>🚀 Mantine</h4>
+                    <p class="description">
+                        A modern, feature-rich React components library with built-in hooks, utilities, and a comprehensive 
+                        set of components for building modern applications.
+                    </p>
+                    <ul>
+                        <li><strong>Feature Rich:</strong> 100+ components plus hooks and utilities</li>
+                        <li><strong>Built-in Hooks:</strong> Custom hooks for common patterns (forms, modals, etc.)</li>
+                        <li><strong>Dark Mode:</strong> First-class dark mode support</li>
+                        <li><strong>TypeScript:</strong> Fully written in TypeScript with excellent types</li>
+                        <li><strong>Form Management:</strong> Built-in form library with validation</li>
+                        <li><strong>Date Components:</strong> Comprehensive date picker and calendar components</li>
+                        <li><strong>Notifications:</strong> Built-in notification system</li>
+                        <li><strong>Modern Design:</strong> Clean, modern design aesthetic</li>
+                        <li><strong>Active Development:</strong> Regular updates and new features</li>
+                        <li><strong>Documentation:</strong> Good documentation with examples</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Modern web applications, SaaS products, applications requiring 
+                        complex form handling, projects needing built-in utilities and hooks, and TypeScript-first projects.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Feature Rich</span>
+                        <span class="badge badge-success">Modern</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4>🎯 React Bootstrap</h4>
+                    <p class="description">
+                        Bootstrap components built with React, providing the most popular CSS framework's components 
+                        as React components with full React integration.
+                    </p>
+                    <ul>
+                        <li><strong>Bootstrap Ecosystem:</strong> Leverages the massive Bootstrap CSS framework</li>
+                        <li><strong>Familiar Styling:</strong> If you know Bootstrap, you'll feel at home</li>
+                        <li><strong>Easy Migration:</strong> Great for migrating existing Bootstrap projects to React</li>
+                        <li><strong>Large Community:</strong> Benefits from Bootstrap's huge community</li>
+                        <li><strong>Responsive:</strong> Bootstrap's responsive grid system built-in</li>
+                        <li><strong>Mature:</strong> Stable and battle-tested over many years</li>
+                        <li><strong>Flexible:</strong> Can use Bootstrap CSS classes directly</li>
+                        <li><strong>Documentation:</strong> Extensive Bootstrap documentation available</li>
+                        <li><strong>Compatibility:</strong> Works with Bootstrap themes and customizations</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Teams familiar with Bootstrap, migrating Bootstrap projects to React, 
+                        projects requiring Bootstrap's grid system, and applications needing Bootstrap's extensive CSS utilities.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Bootstrap</span>
+                        <span class="badge badge-success">Mature</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4>💬 Semantic UI React</h4>
+                    <p class="description">
+                        The official React integration for Semantic UI, providing a development framework that helps 
+                        create beautiful, responsive layouts using human-friendly HTML.
+                    </p>
+                    <ul>
+                        <li><strong>Intuitive API:</strong> Component names match their purpose (Button, Input, etc.)</li>
+                        <li><strong>Human-Friendly:</strong> Semantic HTML that's easy to read and understand</li>
+                        <li><strong>Comprehensive:</strong> Wide range of components for all UI needs</li>
+                        <li><strong>Theming:</strong> Powerful theming system with multiple themes</li>
+                        <li><strong>Documentation:</strong> Good documentation with examples</li>
+                        <li><strong>Flexible:</strong> Can be customized extensively</li>
+                        <li><strong>Community:</strong> Active community and regular updates</li>
+                        <li><strong>Responsive:</strong> Built-in responsive design patterns</li>
+                        <li><strong>Accessibility:</strong> Good accessibility support</li>
+                    </ul>
+                    <div class="use-case">
+                        <strong>Best For:</strong> Projects requiring semantic HTML, teams preferring intuitive component APIs, 
+                        applications needing extensive theming options, and projects where code readability is a priority.
+                    </div>
+                    <div class="badge-container">
+                        <span class="badge badge-primary">Semantic</span>
+                        <span class="badge badge-success">Intuitive</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Why We're Using MUI (Material-UI)</h3>
+            <div class="alert alert-info">
+                <strong>MUI is our choice because:</strong>
+                <ul style="margin-top: 1rem;">
+                    <li><strong>Industry Standard:</strong> Most widely adopted React component library with over 1M+ weekly downloads</li>
+                    <li><strong>Comprehensive:</strong> 50+ production-ready components covering all UI needs</li>
+                    <li><strong>Flexible Theming:</strong> Powerful theming system with light/dark mode support</li>
+                    <li><strong>Customizable:</strong> Easy to customize with styled-components, Tailwind, or CSS-in-JS</li>
+                    <li><strong>Well Documented:</strong> Extensive documentation with live examples</li>
+                    <li><strong>Active Development:</strong> Regular updates and active community support</li>
+                    <li><strong>TypeScript Support:</strong> Full TypeScript definitions included</li>
+                    <li><strong>Accessibility:</strong> WCAG 2.1 compliant components out of the box</li>
+                    <li><strong>Performance:</strong> Optimized bundle size with tree-shaking support</li>
+                    <li><strong>Integration:</strong> Works seamlessly with popular tools (Vite, Next.js, etc.)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Installation Section -->
+        <section id="installation">
+            <h2>1. Installation</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <h3>Install Core MUI Packages</h3>
+                <p>Start by installing the essential MUI packages along with Emotion (MUI's styling engine):</p>
+                <pre><code>npm install @mui/material @emotion/react @emotion/styled</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <h3>Install MUI Icons (Recommended)</h3>
+                <p>Add Material Design icons for a complete UI experience:</p>
+                <pre><code>npm install @mui/icons-material</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <h3>Optional: Styled-Components Integration</h3>
+                <p>If you prefer styled-components over Emotion:</p>
+                <pre><code>npm install styled-components @mui/styled-engine-sc</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <h3>Optional: Tailwind CSS Integration</h3>
+                <p>To use Tailwind CSS alongside MUI:</p>
+                <pre><code>npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</code></pre>
+            </div>
+        </section>
+
+        <!-- Basic Setup Section -->
+        <section id="setup">
+            <h2>2. Basic Setup</h2>
+            
+            <h3>Update main.jsx with ThemeProvider</h3>
+            <p>Wrap your application with MUI's <span class="code-inline">ThemeProvider</span> to enable theming across all components.</p>
+            
+            <div class="alert alert-info">
+                <strong>Key Points:</strong>
+                <ul style="margin-top: 0.5rem;">
+                    <li><span class="code-inline">ThemeProvider</span> makes the theme available to all MUI components</li>
+                    <li><span class="code-inline">CssBaseline</span> provides consistent CSS reset across browsers</li>
+                    <li>The theme object can be customized with your brand colors and typography</li>
+                </ul>
+            </div>
+
+            <pre><code>import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import App from "./App.jsx";
+
+// Create a basic theme
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#1976d2",
+    },
+    secondary: {
+      main: "#dc004e",
+    },
+  },
+  typography: {
+    fontFamily: "Roboto, Arial, sans-serif",
+  },
+});
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <App />
+    </ThemeProvider>
+  </StrictMode>
+);</code></pre>
+        </section>
+
+        <!-- Refactoring Section -->
+        <section id="refactoring">
+            <h2>3. Refactoring Steps</h2>
+            
+            <h3>Components to Refactor</h3>
+            <p>Based on your current application, here are the components that would benefit from MUI:</p>
+            <ul>
+                <li><strong>Header.jsx</strong> - Use <span class="code-inline">AppBar</span>, <span class="code-inline">Toolbar</span>, <span class="code-inline">Button</span></li>
+                <li><strong>Form.jsx</strong> - Use <span class="code-inline">TextField</span>, <span class="code-inline">Button</span>, <span class="code-inline">Box</span>, <span class="code-inline">Paper</span></li>
+                <li><strong>SingleEmployee.jsx</strong> - Use <span class="code-inline">Card</span>, <span class="code-inline">TextField</span>, <span class="code-inline">CircularProgress</span></li>
+                <li><strong>Home.jsx</strong> - Use <span class="code-inline">Grid</span>, <span class="code-inline">Container</span>, <span class="code-inline">CircularProgress</span></li>
+                <li><strong>Card.jsx</strong> - Use MUI <span class="code-inline">Card</span>, <span class="code-inline">CardContent</span>, <span class="code-inline">IconButton</span></li>
+                <li><strong>Layout.jsx</strong> - Use <span class="code-inline">Box</span> for layout structure</li>
+            </ul>
+
+            <div class="alert alert-warning">
+                <strong>Important:</strong> Maintain all existing application logic. Only replace UI elements with MUI components.
+            </div>
+
+            <h3>Example: Refactoring Header Component</h3>
+            <div class="comparison">
+                <div class="comparison-item before">
+                    <h5>Before (Original)</h5>
+                    <pre><code>import { Link } from "react-router";
+import styles from "./Header.module.css";
+
+const Header = () => {
+  return (
+    <header className={styles.header}>
+      <h1>Logo</h1>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+      </nav>
+    </header>
+  );
+};</code></pre>
+                </div>
+                <div class="comparison-item after">
+                    <h5>After (With MUI)</h5>
+                    <pre><code>import { Link } from "react-router";
+import { AppBar, Toolbar, Typography, Button, Box } from "@mui/material";
+
+const Header = () => {
+  return (
+    <AppBar position="static">
+      <Toolbar>
+        <Typography variant="h6" sx={{ flexGrow: 1 }}>
+          Logo
+        </Typography>
+        <Box sx={{ display: "flex", gap: 2 }}>
+          <Button color="inherit" component={Link} to="/">
+            Home
+          </Button>
+          <Button color="inherit" component={Link} to="/about">
+            About
+          </Button>
+        </Box>
+      </Toolbar>
+    </AppBar>
+  );
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tailwind CSS Section -->
+        <section id="tailwind">
+            <h2>4. Tailwind CSS Integration</h2>
+            
+            <h3>Step 1: Configure tailwind.config.js</h3>
+            <pre><code>export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  corePlugins: {
+    preflight: false, // Disable preflight to prevent conflicts
+  },
+  important: '#root', // Ensure Tailwind classes take precedence
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}</code></pre>
+
+            <h3>Step 2: Create src/index.css</h3>
+            <pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;</code></pre>
+
+            <h3>Step 3: Update main.jsx</h3>
+            <pre><code>import { StyledEngineProvider } from "@mui/material/styles";
+import "./index.css";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <StyledEngineProvider injectFirst>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <App />
+      </ThemeProvider>
+    </StyledEngineProvider>
+  </StrictMode>
+);</code></pre>
+
+            <div class="alert alert-success">
+                <strong>Key Configuration:</strong>
+                <ul style="margin-top: 0.5rem;">
+                    <li><span class="code-inline">preflight: false</span> - Prevents Tailwind from resetting MUI's baseline styles</li>
+                    <li><span class="code-inline">important: '#root'</span> - Ensures Tailwind utilities can override MUI when needed</li>
+                    <li><span class="code-inline">StyledEngineProvider injectFirst</span> - Ensures MUI styles are injected before Tailwind</li>
+                </ul>
+            </div>
+
+            <h3>Using Tailwind with MUI Components</h3>
+            <pre><code>import { Button } from "@mui/material";
+
+function CustomButton() {
+  return (
+    <Button className="bg-blue-500 hover:bg-blue-700 text-white">
+      Click Me
+    </Button>
+  );
+}</code></pre>
+        </section>
+
+        <!-- Styled Components Section -->
+        <section id="styled">
+            <h2>5. Styled-Components Integration</h2>
+            
+            <h3>Step 1: Configure vite.config.js</h3>
+            <pre><code>import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react-swc'
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@mui/styled-engine': '@mui/styled-engine-sc',
+    },
+  },
+})</code></pre>
+
+            <h3>Step 2: Create Styled Components</h3>
+            <pre><code>import { styled } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+
+const CustomButton = styled(Button)(({ theme }) => ({
+  background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
+  borderRadius: 8,
+  color: 'white',
+  padding: '0 30px',
+  '&:hover': {
+    background: `linear-gradient(45deg, ${theme.palette.primary.dark} 30%, ${theme.palette.secondary.dark} 90%)`,
+  },
+}));</code></pre>
+
+            <div class="alert alert-info">
+                <strong>Benefits:</strong>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Access to theme values in styled components</li>
+                    <li>Type-safe styling with TypeScript</li>
+                    <li>Dynamic styling based on props</li>
+                    <li>Reusable styled component variants</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Theme & Context Section -->
+        <section id="theme">
+            <h2>6. Theme Creation & Context</h2>
+            
+            <h3>Create Theme Configuration</h3>
+            <p>Create <span class="code-inline">src/theme/theme.js</span> with your custom theme:</p>
+            <pre><code>import { createTheme } from '@mui/material/styles';
+
+export const theme = createTheme({
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#1976d2',
+      light: '#42a5f5',
+      dark: '#1565c0',
+    },
+    secondary: {
+      main: '#dc004e',
+      light: '#ff5983',
+      dark: '#9a0036',
+    },
+  },
+  typography: {
+    fontFamily: 'Roboto, Arial, sans-serif',
+    button: {
+      textTransform: 'none',
+    },
+  },
+  shape: {
+    borderRadius: 8,
+  },
+});
+
+export const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+    // ... dark theme configuration
+  },
+});</code></pre>
+
+            <h3>Create Theme Context</h3>
+            <p>Create <span class="code-inline">src/context/ThemeContext.jsx</span> for theme management:</p>
+            <pre><code>import { createContext, useContext, useMemo, useState } from 'react';
+import { ThemeProvider as MUIThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { theme as lightTheme, darkTheme } from '../theme/theme';
+
+const ThemeContext = createContext();
+
+export const useThemeContext = () => {
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error('useThemeContext must be used within ThemeContextProvider');
+  }
+  return context;
+};
+
+export const ThemeContextProvider = ({ children }) => {
+  const [mode, setMode] = useState('light');
+
+  const currentTheme = useMemo(
+    () => (mode === 'light' ? lightTheme : darkTheme),
+    [mode]
+  );
+
+  const toggleTheme = () => {
+    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
+  };
+
+  return (
+    <ThemeContext.Provider value={{ mode, toggleTheme }}>
+      <MUIThemeProvider theme={currentTheme}>
+        <CssBaseline />
+        {children}
+      </MUIThemeProvider>
+    </ThemeContext.Provider>
+  );
+};</code></pre>
+
+            <h3>Update main.jsx</h3>
+            <pre><code>import { ThemeContextProvider } from "./context/ThemeContext";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <ThemeContextProvider>
+      <App />
+    </ThemeContextProvider>
+  </StrictMode>
+);</code></pre>
+
+            <h3>Create Theme Toggle Component</h3>
+            <pre><code>import { IconButton, Tooltip } from '@mui/material';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import { useThemeContext } from '../context/ThemeContext';
+
+const ThemeToggle = () => {
+  const { mode, toggleTheme } = useThemeContext();
+
+  return (
+    <Tooltip title={`Switch to ${mode === 'light' ? 'dark' : 'light'} mode`}>
+      <IconButton onClick={toggleTheme} color="inherit">
+        {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+      </IconButton>
+    </Tooltip>
+  );
+};</code></pre>
+        </section>
+
+        <!-- Improvements Section -->
+        <section id="improvements">
+            <h2>7. Areas for Improvement</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>1. Consistent Styling Approach</h4>
+                    <p><strong>Recommendation:</strong> Choose one primary styling method (MUI's <span class="code-inline">sx</span> prop, styled-components, or Tailwind) and use it consistently.</p>
+                </div>
+                <div class="card">
+                    <h4>2. Component Organization</h4>
+                    <p><strong>Suggestion:</strong> Organize components by feature (common/, employees/, layout/) instead of a flat structure.</p>
+                </div>
+                <div class="card">
+                    <h4>3. Error Handling</h4>
+                    <p><strong>Suggestion:</strong> Implement a global error boundary and consistent error handling patterns using MUI's <span class="code-inline">Alert</span> component.</p>
+                </div>
+                <div class="card">
+                    <h4>4. Loading States</h4>
+                    <p><strong>Suggestion:</strong> Use MUI's <span class="code-inline">CircularProgress</span> or <span class="code-inline">Skeleton</span> components for better UX.</p>
+                </div>
+                <div class="card">
+                    <h4>5. Form Validation</h4>
+                    <p><strong>Suggestion:</strong> Integrate <span class="code-inline">react-hook-form</span> with MUI's <span class="code-inline">TextField</span> for robust form validation.</p>
+                </div>
+                <div class="card">
+                    <h4>6. Responsive Design</h4>
+                    <p><strong>Suggestion:</strong> Use MUI's <span class="code-inline">Grid</span> system and <span class="code-inline">useMediaQuery</span> hook for responsive layouts.</p>
+                </div>
+                <div class="card">
+                    <h4>7. Accessibility</h4>
+                    <p><strong>Suggestion:</strong> Ensure all interactive elements have proper ARIA labels and keyboard navigation.</p>
+                </div>
+                <div class="card">
+                    <h4>8. Performance Optimization</h4>
+                    <p><strong>Suggestion:</strong> Use <span class="code-inline">React.memo</span> for expensive components and implement code splitting.</p>
+                </div>
+                <div class="card">
+                    <h4>9. Theme Customization</h4>
+                    <p><strong>Suggestion:</strong> Extend the theme to include custom breakpoints, brand-specific colors, and component variants.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Reference Section -->
+        <section>
+            <h2>Quick Reference: Installation Commands</h2>
+            <pre><code># Core MUI
+npm install @mui/material @emotion/react @emotion/styled
+
+# Icons
+npm install @mui/icons-material
+
+# Styled-components (optional)
+npm install styled-components @mui/styled-engine-sc
+
+# Tailwind CSS (optional)
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</code></pre>
+        </section>
+
+        <!-- Checklist Section -->
+        <section>
+            <h2>Refactoring Checklist</h2>
+            <ul class="checklist">
+                <li>Install MUI packages</li>
+                <li>Create theme files</li>
+                <li>Update main.jsx with ThemeProvider</li>
+                <li>Refactor Header component</li>
+                <li>Refactor Layout component</li>
+                <li>Refactor Form component</li>
+                <li>Refactor SingleEmployee component</li>
+                <li>Refactor Card component</li>
+                <li>Test all functionality</li>
+                <li>(Optional) Add Tailwind CSS</li>
+                <li>(Optional) Add styled-components</li>
+                <li>Test theme toggle functionality</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>MUI Integration Guide - Based on latest MUI documentation (v5/v6)</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">For detailed code examples, see <strong>EXAMPLES.md</strong> and <strong>MUI_INTEGRATION_GUIDE.md</strong></p>
+        </div>
+    </footer>
+</body>
+</html>
+
