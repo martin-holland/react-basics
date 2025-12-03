@@ -1,11 +1,13 @@
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 import styles from "./Footer.module.css";
 
 const Footer = ({ count, setCount }) => {
   return (
     <footer className={styles.footer}>
-      <p>Copyrights</p>
+      <Typography variant="body1">Copyrights</Typography>
       <div>{count}</div>
-      <button onClick={() => setCount(count + 1)}>+</button>
+      <Button onClick={() => setCount(count + 1)}>+</Button>
     </footer>
   );
 };

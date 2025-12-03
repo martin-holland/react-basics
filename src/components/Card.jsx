@@ -1,6 +1,12 @@
+import Button from "@mui/material/Button";
+import CardMUI from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
 import styles from "./Card.module.css";
+import CustomButton from "./CustomButton";
 
 const Card = ({
   name = "Example Name",
@@ -16,17 +22,38 @@ const Card = ({
   const navigate = useNavigate();
 
   return (
-    <div className={styles.card}>
-      <button onClick={() => toggleFavourite(id)}>Toggle Favourite</button>
-      <button onClick={() => handleDelete(id)}>Delete</button>
-      <div className={styles.name}>{name}</div>
-      <div className={styles.title}>Title: {title}</div>
-      <div className={styles.age}>Age: {age}</div>
-      <div className={styles.favourite}>{isFavourite && <span>❤️</span>}</div>
-      <button onClick={() => navigate(`/employees/${id}`)}>
-        View Employee
-      </button>
-    </div>
+    <CardMUI>
+      <CardActions>
+        <CustomButton variant="outlined" onClick={() => toggleFavourite(id)}>
+          Toggle Favourite
+        </CustomButton>
+        <Button variant="outlined" onClick={() => handleDelete(id)}>
+          Delete
+        </Button>
+      </CardActions>
+      <CardContent>
+        <Typography variant="h6" className={styles.name}>
+          {name}
+        </Typography>
+        <Typography variant="h6" className={styles.title}>
+          Title: {title}
+        </Typography>
+        <Typography variant="h6" className={styles.age}>
+          Age: {age}
+        </Typography>
+        <Typography variant="h6" className={styles.favourite}>
+          {isFavourite && <span>❤️</span>}
+        </Typography>
+      </CardContent>
+      <CardActions>
+        <Button
+          variant="contained"
+          onClick={() => navigate(`/employees/${id}`)}
+        >
+          View Employee
+        </Button>
+      </CardActions>
+    </CardMUI>
   );
 };
 

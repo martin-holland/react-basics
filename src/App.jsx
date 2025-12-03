@@ -7,6 +7,7 @@ import ErrorPage from "./components/ErrorPage";
 import Home from "./components/Home";
 import SingleEmployee from "./components/SingleEmployee";
 import Todos from "./components/Todos";
+import EmployeesTable from "./components/EmployeesTable";
 import Layout from "./Layout";
 
 // function App() {
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
       {
         path: "todos",
         element: <Todos />,
+      },
+      {
+        path: "employees-table",
+        element: <EmployeesTable />,
       },
       {
         path: "*",

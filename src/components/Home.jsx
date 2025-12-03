@@ -6,6 +6,7 @@ import "../../src/App.css";
 import Card from "../components/Card";
 import Counter from "../components/Counter";
 import Form from "../components/Form";
+import EmployeesTable from "./EmployeesTable";
 
 function Home() {
   // const { count, setCount } = useCounter();
@@ -104,6 +105,7 @@ function Home() {
           handleClick={handleClick}
         />
       </main>
+      <EmployeesTable />
     </div>
   );
 }
