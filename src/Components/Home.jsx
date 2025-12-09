@@ -1,12 +1,13 @@
+import DeleteIcon from "@mui/icons-material/Delete";
+import { Button } from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import "../../src/App.css";
 import Card from "../Components/Card.jsx";
 import Counter from "../Components/Counter.jsx";
-import Footer from "../Components/Footer.jsx";
 import Form from "../Components/Form.jsx";
-import { Button } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
+import TextWithCounter from "./TextWithCounter.jsx";
+import ToggleButton from "./ToggleButton.jsx";
 
 function Home() {
   // const { count, setCount } = useCounter(); // Using custom hook
@@ -107,6 +108,8 @@ function Home() {
           handleClick={handleClick}
         />
       </div>
+      <ToggleButton />
+      <TextWithCounter />
     </>
   );
 }
