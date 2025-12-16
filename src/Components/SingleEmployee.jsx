@@ -3,9 +3,10 @@ import axios from "axios"; //Imports the axios library, which is used to make HT
 import { useEffect, useState } from "react"; //iuseState s a React Hook that allows you to create state variables in functional components.
 //useEffect is a React Hook used for side effects, like fetching data from an API or subscribing to
 //events. It runs after the component renders.
-import { useParams } from "react-router"; //This hook allows you to access dynamic parameters from the URL.
+import { useNavigate, useParams } from "react-router"; //This hook allows you to access dynamic parameters from the URL.
 //For example, if your route is /employees/5, useParams() will give you { id: "5" }.
 import useAxios from "../hooks/useAxios";
+import useEmployees from "../hooks/useEmployees";
 import "./SingleEmployee.css";
 
 const SingleEmployee = () => {
@@ -32,7 +33,8 @@ const SingleEmployee = () => {
   });
 
   const url = `https://demo-basics.onrender.com/employees/${id}`;
-
+  const { handleDelete } = useEmployees();
+  const navigate = useNavigate();
   const { data, loading, error } = useAxios(url);
 
   const handleChange = (e) => {
@@ -122,6 +124,14 @@ const SingleEmployee = () => {
         </form>
         <button onClick={toggleEdit}>Cancel</button>
         <button onClick={handleSave}>Save</button>
+        <button
+          onClick={() => {
+            handleDelete(id);
+            navigate("/");
+          }}
+        >
+          Delete
+        </button>
       </div>
     );
   }
